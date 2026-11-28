@@ -24,7 +24,6 @@ function AboutPanel({ mobileHome = false }) {
     </div>
     <p className="detail-copy">{profile.about}</p>
     <div className="detail-block"><span className="block-label">EDUCATION</span><p>{profile.education}</p></div>
-    <div className="detail-block"><span className="block-label">INTERESTS</span><div className="badges">{profile.interests.map(item => <span key={item}>{item}</span>)}</div></div>
     <div className="detail-block"><span className="block-label">CURRENT GOAL</span><p>{profile.goal}</p></div>
     <div className="detail-actions"><a className="action-button" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={15} /> LinkedIn <ExternalLink size={13} /></a><a className="action-button" href={profile.github} target="_blank" rel="noreferrer"><Github size={15} /> GitHub <ExternalLink size={13} /></a><a className="action-button primary" href={profile.resume} download><ArrowDownToLine size={15} /> Resume</a></div>
   </div>
