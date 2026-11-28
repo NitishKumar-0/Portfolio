@@ -1,8 +1,9 @@
-import React, { useState } from 'react'
+import React, { lazy, Suspense, useState } from 'react'
 import { ArrowDownToLine, ArrowUpRight, BookOpenCheck, Code2, ExternalLink, Github, Linkedin, Mail, Send } from 'lucide-react'
 import { codingActivity, profile, projects, skills } from '../data/portfolio'
 import { ActivityGraph, SkillLogo } from './Launchers'
-import { LeetCodeHeatmap } from './LeetCodeHeatmap'
+
+const LeetCodeHeatmap = lazy(() => import('./LeetCodeHeatmap.jsx').then(module => ({ default: module.LeetCodeHeatmap })))
 
 function Stat({ label, value }) {
   return <div className="stat-tile"><strong>{value ?? '-'}</strong><span>{label}</span></div>
@@ -64,7 +65,9 @@ function ActivityPanel({ detail }) {
 function LeetPanel() {
   return <div className="activity-panel leetcode-detail">
     <div className="social-profile"><span className="brand-mark orange"><Code2 size={20} /></span><div><strong>{profile.leetcodeUsername}</strong><span>LeetCode profile</span></div>{profile.leetcode && <a className="action-button primary" href={profile.leetcode} target="_blank" rel="noreferrer">Visit LeetCode <ExternalLink size={13} /></a>}</div>
-    <LeetCodeHeatmap username={profile.leetcodeUsername} />
+    <Suspense fallback={<p className="leetcode-heatmap-message" aria-live="polite">Loading LeetCode activity...</p>}>
+      <LeetCodeHeatmap username={profile.leetcodeUsername} />
+    </Suspense>
   </div>
 }
 

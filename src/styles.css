@@ -31,6 +31,22 @@ body {
     background: #e9eaf2
 }
 
+.page-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 52%;
+    pointer-events: none
+}
+
+#root {
+    position: relative;
+    z-index: 1
+}
+
 button,
 input,
 textarea {
@@ -5061,7 +5077,7 @@ body {
     min-height: 0;
     overflow: hidden;
     padding: 12px 24px 88px;
-    background: linear-gradient(180deg, rgba(232, 224, 247, .22), rgba(30, 50, 88, .15)), url('/images/pastel-mountain-generated.png') center 52%/cover no-repeat;
+    background: linear-gradient(180deg, rgba(232, 224, 247, .22), rgba(30, 50, 88, .15));
     color: #f5f5fb
 }
 
@@ -5178,7 +5194,7 @@ body {
 }
 
 .light .hero-image {
-    background-image: url('/images/pastel-mountain-generated.png');
+    background-image: url('/images/pastel-mountain-generated.jpg');
     background-position: center 58%;
     filter: saturate(.85) brightness(.9)
 }
