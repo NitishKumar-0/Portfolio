@@ -11,7 +11,7 @@ Nitish Kumar | Developer Portfolio
 </p>
 
 <p align="center">
-  <a href="YOUR_LIVE_DEMO_LINK">
+  <a href="https://nitish-tech.onrender.com/">
     <strong>View Live Portfolio</strong>
   </a>
 </p>
@@ -25,4 +25,3 @@ Currently, I am focused on strengthening my problem-solving skills, improving my
 
 I believe in continuous learning, building projects that solve real problems, and turning ideas into working products.
 
-Portfolio Link----> https://nitish-tech.onrender.com/
