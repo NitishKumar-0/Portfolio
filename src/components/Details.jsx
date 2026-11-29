@@ -12,7 +12,7 @@ function Stat({ label, value }) {
 export function WelcomePanel() {
   return <div className="welcome-panel detail-welcome">
     <p className="eyebrow">PERSONAL WORKSPACE <span className="live-dot" /></p>
-    <div className="welcome-profile"><img src={profile.portrait} alt="Nitish Kumar" /><div><h2>Welcome to my workspace.</h2><p className="muted">{profile.intro}</p><p className="welcome-focus"><span className="live-dot" /> CURRENT FOCUS <strong>{profile.goal}</strong></p></div></div>
+    <div className="welcome-profile"><img src={profile.portrait} alt="Nitish Kumar" /><div><h2>Welcome to my workspace.</h2><p className="welcome-focus"><span className="live-dot" /> CURRENT FOCUS <strong>{profile.goal}</strong></p></div></div>
   </div>
 }
 
