@@ -44,26 +44,12 @@ npm start
 
 The Express server serves the production build at `http://localhost:3001` by default. Set the `PORT` environment variable if another port is needed.
 
-## Environment variables
-
-The contact form uses [Resend](https://resend.com/) to deliver messages. To enable email delivery locally, copy `.env.example` to `.env` and add a Resend API key:
-
-```env
-RESEND_API_KEY=your_resend_api_key
-CONTACT_TO_EMAIL=you@example.com
-CONTACT_FROM_EMAIL=Portfolio <onboarding@resend.dev>
-```
-
-`RESEND_API_KEY` is required for sending contact form messages. The recipient and sender variables are optional; the server has defaults for both. Keep API keys private and never commit `.env`.
-
 ## Deploy on Render
 
 Create a Render **Web Service** connected to this repository and use:
 
 - **Build command:** `npm install && npm run build`
 - **Start command:** `npm start`
-
-Add `RESEND_API_KEY` in the service’s Environment settings to enable the contact form. `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` can also be configured there.
 
 ## Project structure
 
