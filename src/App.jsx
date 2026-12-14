@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import DesktopContent from './components/DesktopContent'
 import { DetailContent, WelcomePanel } from './components/Details'
@@ -17,7 +17,7 @@ export default function App() {
   const [bottomView, setBottomView] = useState('Home')
   const [detail, setDetail] = useState('Home')
 
-  const navigate = name => {
+  const navigate = useCallback(name => {
     if (sectionDetails[name]) {
       setView(name)
       if (name === 'Home' || name === 'Projects' || name === 'Skills' || name === 'About') setDetail(name)
@@ -32,9 +32,9 @@ export default function App() {
     const destination = name === 'LeetCode' || name === 'GitHub activity' ? 'Activity' : projectNames.includes(name) ? 'Projects' : name.startsWith('skills:') || name.startsWith('skill:') ? 'Skills' : ['GitHub', 'LinkedIn', 'Resume'].includes(name) ? 'Home' : 'Contact'
     setView(destination)
     setBottomView(destination)
-  }
+  }, [])
 
-  const select = name => {
+  const select = useCallback(name => {
     setDetail(name)
     if (name === 'About') setView('About')
     else if (name.startsWith('skills:') || name.startsWith('skill:') || name === 'Skills') setView('Skills')
@@ -42,9 +42,9 @@ export default function App() {
     else if (name === 'Contact' || name === 'Contact form') setView('Contact')
     else if (name === 'Projects' || projectNames.includes(name)) setView('Projects')
     else setView('Home')
-  }
+  }, [])
 
-  const dockAction = name => sectionDetails[name] ? navigate(name) : select(name)
+  const dockAction = useCallback(name => sectionDetails[name] ? navigate(name) : select(name), [navigate, select])
 
   useEffect(() => {
     const onKey = event => {
@@ -56,10 +56,10 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [navigate])
 
   const title = detail.startsWith('skills:') ? detail.slice(7) : detail.startsWith('skill:') ? detail.slice(6) : detail === 'Home' ? 'Home' : detail
-  const mobileBack = () => {
+  const mobileBack = useCallback(() => {
     if (view === 'Projects' && projectNames.includes(detail)) setDetail('Projects')
     else if (view === 'Skills' && detail.startsWith('skill:')) {
       const skillName = detail.slice(6)
@@ -67,7 +67,7 @@ export default function App() {
       setDetail(category ? `skills:${category}` : 'Skills')
     } else if (view === 'Skills' && detail.startsWith('skills:')) setDetail('Skills')
     else setDetail(view)
-  }
+  }, [detail, view])
 
   return <div className="app light">
     <div className="desktop-shell">
