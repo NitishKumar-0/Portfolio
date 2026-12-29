@@ -35,6 +35,15 @@ export const projects = [
     tech: ['JavaScript', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO'],
     links: { demo: 'https://krishthakur248.github.io/SkillXChange_Landing_Page/' },
   },
+  {
+    name: 'ColorMi', type: 'Local-first Chrome color picker extension',
+    problem: 'Finding and saving exact colors from webpages can interrupt a design workflow.',
+    solution: 'A Chrome extension for sampling webpage colors, copying common color formats, and keeping a small local palette.',
+    summary: 'Built a browser extension with native click-to-pick and live cursor sampling modes, plus local recent-color storage.',
+    features: ['Pick colors with the EyeDropper API', 'Sample rendered page colors in live cursor mode', 'Copy HEX, RGB, and HSL values', 'Save up to 12 recent colors locally'],
+    tech: ['React', 'TypeScript', 'Vite', 'Chrome Extension Manifest V3', 'Chrome Storage API', 'EyeDropper API', 'Canvas 2D API'],
+    links: { github: 'https://github.com/NitishKumar-0/colormi' },
+  },
 ]
 
 export const skills = {
