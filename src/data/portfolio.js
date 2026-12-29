@@ -37,6 +37,7 @@ export const projects = [
   },
   {
     name: 'ColorMi', type: 'Local-first Chrome color picker extension',
+    logo: '/images/colormi-logo.png',
     problem: 'Finding and saving exact colors from webpages can interrupt a design workflow.',
     solution: 'A Chrome extension for sampling webpage colors, copying common color formats, and keeping a small local palette.',
     summary: 'Built a browser extension with native click-to-pick and live cursor sampling modes, plus local recent-color storage.',
