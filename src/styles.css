@@ -927,6 +927,25 @@ a {
     background: rgba(50, 205, 148, .14)
 }
 
+.color-2 {
+    color: #c2a2ff;
+    background: rgba(159, 127, 255, .16)
+}
+
+.project-glyph > span,
+.project-symbol > span {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -.04em
+}
+
+.project-glyph img,
+.project-symbol img {
+    width: 72%;
+    height: 72%;
+    object-fit: contain
+}
+
 .featured-copy {
     display: flex;
     flex-direction: column;
@@ -3338,6 +3357,11 @@ footer {
 .color-1 {
     color: #6fe5c3;
     background: rgba(50, 205, 148, .18)
+}
+
+.color-2 {
+    color: #c3a7ff;
+    background: rgba(159, 127, 255, .2)
 }
 
 .window {

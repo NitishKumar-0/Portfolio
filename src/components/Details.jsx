@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useState } from 'react'
 import { ArrowDownToLine, ArrowUpRight, BookOpenCheck, Code2, ExternalLink, Github, Linkedin, Mail, Send } from 'lucide-react'
 import { codingActivity, profile, projects, skills } from '../data/portfolio'
-import { ActivityGraph, SkillLogo } from './Launchers'
+import { ActivityGraph, ProjectMark, SkillLogo } from './Launchers'
 
 const LeetCodeHeatmap = lazy(() => import('./LeetCodeHeatmap.jsx').then(module => ({ default: module.LeetCodeHeatmap })))
 
@@ -34,7 +34,7 @@ function ProjectDetails({ project }) {
   if (!project) return <div className="empty-detail"><Code2 /><p>Select a project on the left to see its details.</p></div>
   const hasLinks = Object.values(project.links).some(Boolean)
   return <div className="detail-stack project-detail">
-    <div className="project-detail-top"><div className="project-symbol"><Code2 size={25} /></div>{project.links.demo && <a className="action-button primary project-demo-link" href={project.links.demo} target="_blank" rel="noreferrer">Live Demo <ExternalLink size={13} /></a>}</div><h2>{project.name}</h2><p className="project-type">{project.type}</p>
+    <div className="project-detail-top"><ProjectMark project={project} className={`project-symbol color-${projects.indexOf(project) % 3}`} />{project.links.demo && <a className="action-button primary project-demo-link" href={project.links.demo} target="_blank" rel="noreferrer">Live Demo <ExternalLink size={13} /></a>}</div><h2>{project.name}</h2><p className="project-type">{project.type}</p>
     <div className="detail-block"><span className="block-label">THE PROBLEM</span><p>{project.problem}</p></div>
     <div className="detail-block"><span className="block-label">THE APPROACH</span><p>{project.solution}</p></div>
     <div className="detail-block"><span className="block-label">FEATURES & FOCUS</span><ul className="feature-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul></div>

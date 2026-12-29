@@ -51,7 +51,12 @@ export function SkillLogo({ name, category }) {
 }
 
 export function ProjectExplorer({ select, detail }) {
-  return <div className="selection-grid">{projects.map((project, index) => <button className={`selection-card ${detail === project.name ? 'selected' : ''}`} key={project.name} onClick={() => select(project.name)}><span className={`project-glyph color-${index}`}><Code2 size={20} /></span><span className="selection-info"><strong>{project.name}</strong><small>{project.type}</small><span className="badges">{project.tech.slice(0, 3).map(tech => <i key={tech}>{tech}</i>)}</span></span><ArrowUpRight size={17} /></button>)}</div>
+  return <div className="selection-grid">{projects.map((project, index) => <button className={`selection-card ${detail === project.name ? 'selected' : ''}`} key={project.name} onClick={() => select(project.name)}><ProjectMark project={project} className={`project-glyph color-${index % 3}`} /><span className="selection-info"><strong>{project.name}</strong><small>{project.type}</small><span className="badges">{project.tech.slice(0, 3).map(tech => <i key={tech}>{tech}</i>)}</span></span><ArrowUpRight size={17} /></button>)}</div>
+}
+
+export function ProjectMark({ project, className }) {
+  const initials = project.name.replace(/([a-z])([A-Z])/g, '$1 $2').split(/\s+/).map(part => part[0]).join('').slice(0, 2)
+  return <span className={className} aria-hidden="true">{project.logo ? <img src={project.logo} alt="" /> : <span>{initials}</span>}</span>
 }
 
 export function SkillsExplorer({ select, detail }) {
