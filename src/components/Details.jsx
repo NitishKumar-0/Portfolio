@@ -34,7 +34,7 @@ function ProjectDetails({ project }) {
   if (!project) return <div className="empty-detail"><Code2 /><p>Select a project on the left to see its details.</p></div>
   const hasLinks = Object.values(project.links).some(Boolean)
   return <div className="detail-stack project-detail">
-    <div className="project-detail-top"><div className="project-symbol"><Code2 size={25} /></div>{project.links.demo && <a className="action-button primary project-demo-link" href={project.links.demo} target="_blank" rel="noreferrer">Live Demo <ExternalLink size={13} /></a>}</div><p className="eyebrow">PROJECT / SELECTED WORK</p><h2>{project.name}</h2><p className="project-type">{project.type}</p>
+    <div className="project-detail-top"><div className="project-symbol"><Code2 size={25} /></div>{project.links.demo && <a className="action-button primary project-demo-link" href={project.links.demo} target="_blank" rel="noreferrer">Live Demo <ExternalLink size={13} /></a>}</div><h2>{project.name}</h2><p className="project-type">{project.type}</p>
     <div className="detail-block"><span className="block-label">THE PROBLEM</span><p>{project.problem}</p></div>
     <div className="detail-block"><span className="block-label">THE APPROACH</span><p>{project.solution}</p></div>
     <div className="detail-block"><span className="block-label">FEATURES & FOCUS</span><ul className="feature-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul></div>
